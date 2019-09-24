@@ -1,19 +1,19 @@
 # Screwdriver V4 Onboarding
 
-## Step1: Map domain name sd.ouroath.com to your ip in hosts file
+## Step1: Map domain name sd.localhost.com to your ip in hosts file
 * Append this line to your /etc/hosts file: 
 
   ```
-  127.0.0.1 sd.ouroath.com
+  127.0.0.1 sd.localhost.com
   ```
 
 ## Step2: Create a new Github OAuth Application
 Go to Settings > Developer settings > OAuth Apps, click `New OAuth App` button and configure as described below:
 
 * Application Name: (choose for yourself)
-* Homepage URL: http://sd.ouroath.com:4200
+* Homepage URL: http://sd.localhost.com:4200
 * Application description: (choose for yourself)
-* Authorization callback URL: http://sd.ouroath.com:9001/v4/auth/login
+* Authorization callback URL: http://sd.localhost.com:9001/v4/auth/login
 
 > Take note of the client ID and the client Secret, you'll need them in following steps
 
@@ -30,8 +30,8 @@ Create a file called `local.js` in `ui/config` and `local.yaml` in `screwdriver/
 let SDAPI_HOSTNAME;
 let SDSTORE_HOSTNAME;
 
-SDAPI_HOSTNAME = 'http://sd.ouroath.com:9001';
-SDSTORE_HOSTNAME = 'http://sd.ouroath.com:9002';
+SDAPI_HOSTNAME = 'http://sd.localhost.com:9001';
+SDSTORE_HOSTNAME = 'http://sd.localhost.com:9002';
 
 module.exports = {
   SDAPI_HOSTNAME,
@@ -77,14 +77,14 @@ httpd:
 
 ecosystem:
   # Externally routable URL for the User Interface
-  ui: http://sd.ouroath.com:4200
+  ui: http://sd.localhost.com:4200
 
   # Externally routable URL for the Artifact Store
-  # store: http://sd.ouroath.com:9002
+  # store: http://sd.localhost.com:9002
   # This will be accessed from docker image, so has to be publicly routable
   store: http://YOUR_IP:9002 
     
-  allowCors: ['http://sd.ouroath.com']
+  allowCors: ['http://sd.localhost.com']
 
 executor:
     plugin: docker
@@ -104,13 +104,13 @@ scms:
             secret: a-really-real-secret
             username: sd-buildbot
             email: dev-null@screwdriver.cd
-    ouroath:
+    localhost:
         plugin: github
         config:
-            # git ouroath
+            # git localhost
             oauthClientId: your-oauth-client-id
             oauthClientSecret: your-oauth-client-secret
-            gheHost: git.ouroath.com
+            gheHost: git.localhost.com
             secret: a-really-real-secret
             username: sd-buildbot
             email: dev-null@screwdriver.cd
@@ -145,12 +145,12 @@ httpd:
 
 ecosystem:
     # Externally routable URL for the User Interface
-    ui: http://sd.ouroath.com:4200
+    ui: http://sd.localhost.com:4200
     
     # Externally routable URL for the Artifact Store
-    api: http://sd.ouroath.com:9001
+    api: http://sd.localhost.com:9001
     
-    allowCors: ['http://sd.ouroath.com']
+    allowCors: ['http://sd.localhost.com']
 ```
 
 ## Step5: Install dependencies and you are ready to go!
